@@ -1,0 +1,4 @@
+[submodule "firmware"]
+	path = firmware
+	url = https://github.com/ElectronicCats/RV1106_SDK_lite.git
+	branch = ccsds-tc-library
