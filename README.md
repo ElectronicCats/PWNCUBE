@@ -24,7 +24,7 @@ The platform is built on custom-designed PCBs (v1.1) optimized for RF integrity 
 
 | Component | Specification |
 | :--- | :--- |
-| **OBC (Flight Computer)** | ESP32-S3 (Dual-core, hardware encryption support) |
+| **OBC (Flight Computer)** | Rockchip RV1106 Cortex-A7 (Linux, misión) + coprocesador RISC-V SCR1 "HPMCU |
 | **Radio Subsystem** | Semtech SX1276/78 (Multi-band LoRa/FSK) |
 | **GNSS Module** | Integrated positioning sensor for navigation research |
 | **Sensors** | IMU, Thermal, and Simulated Power System (EPS) |
@@ -65,7 +65,7 @@ Demonstration of a "Full-Chain" compromise:
 ## Repository Structure
 
 * `/hardware`: KiCad schematics, Gerber files, and Bill of Materials (BOM).
-* `/firmware`: ESP32-S3 flight code and radio drivers (PlatformIO).
+* `/firmware`: Rockchip RV1106 Cortex-A7 (Linux, misión) + coprocesador RISC-V SCR1 "HPMCU .
 * `/ground-station`: Dockerized MOC and Ball Aerospace COSMOS configuration files.
 * `/docs`: Technical architecture whitepapers and SPARTA mapping guides.
 
