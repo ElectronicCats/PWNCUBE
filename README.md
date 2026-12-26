@@ -1,19 +1,19 @@
 # PWNCUBE - The Vulnerable Satellite Hacking Platform for Learning Through Research
 
-PwnSat is the first open-source, vulnerable-by-design aerospace cybersecurity platform. It bridges the gap between traditional IT security and specialized Space Mission Operations (SMO). Developed over six years of research, PwnSat 2.0 scales from a basic FlatSat to a high-fidelity enterprise environment, designed specifically for advanced offensive and defensive research.
+PwnSat is an open-source, vulnerable-by-design aerospace cybersecurity platform. It bridges the gap between traditional IT security and specialized Space Mission Operations (SMO). Developed over six years of research, PwnSat 2.0 scales from a basic FlatSat to a high-fidelity enterprise environment, designed specifically for advanced offensive and defensive research.
 
 ## Project Overview
 
 PwnSat replicates a complete end-to-end space mission ecosystem, allowing researchers to explore vulnerabilities across the entire attack surface:
 * **Space Segment:** 1U CubeSat Hardware (OBC, EPS, and Radio).
 * **Ground Segment:** Multi-band RF Gateway (LoRa/FSK).
-* **C3 Segment:** Native integration with Ball Aerospace COSMOS for enterprise-grade command and control.
+* **C3 Segment:** [PWNSAT-C3](https://github.com/Pwnsat/PWNSAT-C3), an open-source ground station dashboard.
 
 ## New for v2.0 (Black Hat USA Release)
 
 The 2.0 "Enterprise Edition" introduces critical updates over the initial release:
 * **GNSS Attack Module:** Integration of a physical GNSS sensor to simulate signal jamming and positioning spoofing, affecting the satellite's AOCS (Attitude and Orbit Control System).
-* **COSMOS C3 Integration:** Support for industry-standard mission control software, replacing custom dashboards with tools used by NASA and commercial space ventures.
+* **PWNSAT-C3 Integration:** Works with [PWNSAT-C3](https://github.com/Pwnsat/PWNSAT-C3), the ground station dashboard shared with FlatSat.
 * **Ground Station Pivot:** New scenarios demonstrating lateral movement from a compromised MOC backend to the satellite RF uplink.
 
 ## Hardware Architecture
@@ -25,7 +25,7 @@ The platform is built on custom-designed PCBs (v1.1) optimized for RF integrity 
 | Component | Specification |
 | :--- | :--- |
 | **OBC (Flight Computer)** | Rockchip RV1106 Cortex-A7 (Linux, misión) + coprocesador RISC-V SCR1 "HPMCU |
-| **Radio Subsystem** | Semtech SX1276/78 (Multi-band LoRa/FSK) |
+| **Radio Subsystem** | 2 × Semtech SX1262 (LoRa/FSK) |
 | **GNSS Module** | Integrated positioning sensor for navigation research |
 | **Sensors** | IMU, Thermal, and Simulated Power System (EPS) |
 
@@ -59,14 +59,14 @@ Using the new GNSS module, researchers can demonstrate how spoofing signal data 
 ### 3. Ground Segment Lateral Movement
 Demonstration of a "Full-Chain" compromise:
 * Exploiting a web-based vulnerability in the MOC.
-* Pivoting to the COSMOS C3 instance.
+* Pivoting to the PWNSAT-C3 instance.
 * Executing an unauthorized "Kill-Command" through the RF Ground Station.
 
 ## Repository Structure
 
 * `/hardware`: KiCad schematics, Gerber files, and Bill of Materials (BOM).
 * `/firmware`: Rockchip RV1106 Cortex-A7 (Linux, misión) + coprocesador RISC-V SCR1 "HPMCU .
-* `/ground-station`: Dockerized MOC and Ball Aerospace COSMOS configuration files.
+* `/ground-station`: Dockerized MOC (PWNSAT-C3) and its configuration files.
 * `/docs`: Technical architecture whitepapers and SPARTA mapping guides.
 
 ## Disclaimer
