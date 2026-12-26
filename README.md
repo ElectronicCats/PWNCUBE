@@ -24,7 +24,7 @@ The platform is built on custom-designed PCBs (v1.1) optimized for RF integrity 
 
 | Component | Specification |
 | :--- | :--- |
-| **OBC (Flight Computer)** | Rockchip RV1106 Cortex-A7 (Linux, misión) + coprocesador RISC-V SCR1 "HPMCU |
+| **OBC (Flight Computer)** | Rockchip RV1106: Cortex-A7 (Linux, mission) + RISC-V SCR1 coprocessor (RT-Thread, hardware control) |
 | **Radio Subsystem** | 2 × Semtech SX1262 (LoRa/FSK) |
 | **GNSS Module** | Integrated positioning sensor for navigation research |
 | **Sensors** | IMU, Thermal, and Simulated Power System (EPS) |
@@ -65,9 +65,19 @@ Demonstration of a "Full-Chain" compromise:
 ## Repository Structure
 
 * `/hardware`: KiCad schematics, Gerber files, and Bill of Materials (BOM).
-* `/firmware`: Rockchip RV1106 Cortex-A7 (Linux, misión) + coprocesador RISC-V SCR1 "HPMCU .
+* `/firmware`: Git submodule of [Pwnsat/PWNCUBE](https://github.com/Pwnsat/PWNCUBE), the source of the RV1106 firmware. The SDK is in `firmware/Firmware`.
 * `/ground-station`: Dockerized MOC (PWNSAT-C3) and its configuration files.
 * `/docs`: Technical architecture whitepapers and SPARTA mapping guides.
+
+## Getting the Firmware
+
+```bash
+git clone --recurse-submodules https://github.com/ElectronicCats/PWNCUBE.git
+# or, in an existing clone:
+git submodule update --init firmware
+```
+
+The toolchains and Rockchip boot binaries are a separate download, in the [v6 release](https://github.com/Pwnsat/PWNCUBE/releases/tag/v6). To build and flash, follow the [firmware README](https://github.com/Pwnsat/PWNCUBE/blob/main/Firmware/README.md).
 
 ## Disclaimer
 
@@ -77,4 +87,4 @@ PwnSat is intended for educational and ethical research purposes only. Always co
 
 **Developed by:** PWNSAT Team & Electronic Cats
 **Research Duration:** 2019 - 2026
-**License:** GNU General Public License v3.0
+**License:** Hardware: [CERN OHL v1.2](LICENSE_HARDWARE.md). Ground station: [GPL v3.0](ground-station/LICENSE). Firmware: several licenses, [listed by component](https://github.com/Pwnsat/PWNCUBE/blob/main/Firmware/README.md#license).
